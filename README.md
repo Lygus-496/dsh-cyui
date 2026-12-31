@@ -91,7 +91,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v2.1.2
 备选：从 Release 下载 tarball 后安装。
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v2.1.2/dsh-cyui-2.1.2.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v2.1.3/dsh-cyui-2.1.3.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
