@@ -29,7 +29,7 @@
 
 ### 只有一套配色，但覆盖三层
 
-主题 `cyui`，**168 个令牌**：146 个 `--dsw-alias-*` 加 22 个 `--dsw-specific-*`。
+主题 `cyui`，**163 个令牌**：141 个 `--dsw-alias-*` 加 22 个 `--dsw-specific-*`。
 
 早先有夜/晨两套，取消了：切换后总有些页面只覆盖了一半，看起来是花的。现在只有一套深紫配暖灯，所有页面一致。
 
@@ -75,13 +75,13 @@
 ## 安装
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v1.0.3/dsh-cyui-1.0.3.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v2.1.2/dsh-cyui-2.1.2.tgz
 ```
 
 或下载 tarball 后：
 
 ```powershell
-dsh plugin --profile desktop add "C:\path\to\dsh-cyui-1.0.3.tgz"
+dsh plugin --profile desktop add "C:\path\to\dsh-cyui-2.1.2.tgz"
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
@@ -113,6 +113,10 @@ dsh plugin --profile desktop add "C:\path\to\dsh-cyui-1.0.3.tgz"
 
 1. **属性 > 变量** —— 任何 `var()` 驱动的填充都可能被内联 important 改写。
 2. **限定祖先** —— `_root` `_card` `_header` 这类后缀到处都有，必须挂在具体子树上。
+
+## 更新记录
+
+见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 开发
 
