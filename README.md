@@ -74,14 +74,24 @@
 
 ## 安装
 
+**推荐从 git 安装**，拿到的总是仓库 `main` 的最新版：
+
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v2.1.2/dsh-cyui-2.1.2.tgz
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui
 ```
 
-或下载 tarball 后：
+要固定到某个版本就加 tag：
 
 ```powershell
-dsh plugin --profile desktop add "C:\path\to\dsh-cyui-2.1.2.tgz"
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v2.1.2
+```
+
+包里的 `lib/client.js` 是构建好的，git 安装不需要本地编译，也不会运行任何构建脚本。
+
+备选：从 Release 下载 tarball 后安装。
+
+```powershell
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v2.1.2/dsh-cyui-2.1.2.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
@@ -126,7 +136,7 @@ python scripts/pixel-art.py     # 重新生成四个物件图标
 python scripts/make-icon.py     # 从原图生成插件图标
 ```
 
-推送用 `push.ps1`（本机 Git 缺 `git-remote-https`，脚本走便携版 `E:\Git-mini`）。
+推送用 `push.ps1`（走系统 git，凭证由 Git Credential Manager 管理）。
 
 ## 许可
 
