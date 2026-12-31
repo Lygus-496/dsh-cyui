@@ -74,6 +74,6 @@ if (leftovers) throw new Error(`unreplaced placeholders: ${leftovers.join(", ")}
 fs.writeFileSync(OUT, body, "utf8");
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
-console.log(`tokens: cyui=${Object.keys(tokens.night).length} dawn=${Object.keys(tokens.dawn).length}`);
+console.log(`tokens: ${Object.entries(tokens).map(([k, v]) => `${k}=${Object.keys(v).length}`).join(" ")}`);
 console.log(`assets: ${Object.values(assets).map(([f]) => f).join(", ")} (${kb(inlineBytes)} raw)`);
 console.log(`wrote ${path.relative(ROOT, OUT)} (${kb(fs.statSync(OUT).size)})`);
