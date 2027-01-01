@@ -2,9 +2,9 @@
 
 > 给 DeepSeek Harness 换上聪音配色的深色外观：紫、青、粉，加上你自己的背景图。
 
-CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底，换上聪音（Satone）的配色元素。外观设置里多了一个「聪音」选项，启动默认就是它；选浅色 / 深色 / 跟随系统时完整让位给宿主主题。背景图、指针光与数据流装饰仍然保留。
+CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底，换上聪音（Satone）的配色元素。外观设置里多了一个「聪音」选项，启动默认就是它；选浅色 / 深色 / 跟随系统时完整让位给宿主主题。背景图透出得更明显，侧栏有流动的光束与霓虹边光，文字带暗边与紫色内晕，右下角还有一枚可拖动的聪音头像挂件，点它就能换壁纸。
 
-**包里不含任何图片。** 壁纸由你导入，装上是深紫渐变底，不会出现"图丢了"的空洞感。
+包内不含壁纸图片（由你导入）；只内联了一张 256px 的聪音挂件小像（12 KB，见下方「聪音头像挂件」）。
 
 ![插件图标](icon.png)
 
@@ -17,12 +17,21 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 设置 → 通用设置 → 外观：浅色 / 深色 / 跟随系统 / **聪音**。默认启动即「聪音」，选择保存在本机（`localStorage` 的 `dsh-cyui-appearance`），重载后保持；选其它三项时主题完整让位给宿主。
 
 - **底色是 DSH 自己的深色**：宿主 0.4.0 的 149 个深色令牌全部纳入，共 164 个令牌，其中 141 个染成聪音的紫 / 青 / 粉。
-- **表面只有一层**：只让外壳 `frame` / `centerCol` 让出底色；会话根 82%、侧栏 86%、输入卡片 94%。输入区、按钮、气泡、弹窗、菜单都回到宿主自己的组件样式，不再有叠加的色块、径向输入卡或文字投影。
+- **表面只有一层**：只让外壳 `frame` / `centerCol` 与侧栏内层 `wtg9ga_root` 让出底色；会话根 70%、侧栏 78%、输入卡片 94%。输入区、按钮、气泡、弹窗、菜单都回到宿主自己的组件样式；也不再叠加自造的色块。
+- **文字紫晕**：会话根与侧栏的文字继承一圈硬暗边 + 紫色内晕（`0 1px 1px rgba(8,6,14,.95)`、`0 0 2px rgba(8,6,14,.9)`、`0 0 10px rgba(167,139,250,.42)`、`0 0 22px rgba(124,92,240,.24)`）；输入框占位文字单独提亮到 `#c9bfe0`。这是壁纸能更通透的前提。
+- **壁纸存在感**：会话壁纸可见度从约 18% 提到约 30%，侧栏从「两层同色叠加几乎不透明」变成一层 78% 的侧栏底，约 22% 的壁纸透出。
 - **状态色也换成了聪音系**：成功薄荷青、错误玫红、警告珊瑚粉、链接青色、主按钮紫罗兰。
 
-### 背景是你自己的
+### 背景是你自己的：聪音头像挂件
 
-右下角一个几乎看不见的圆按钮 `▣`，点开是背景面板：
+右下角是一枚 74px 的圆形聪音头像挂件（头像 + 渐变描边 + 上传角标）。**点它**打开背景面板，面板会自动贴在挂件上方；上方放不下时改在下方，并始终留在视口内。
+
+- **拖动**：按住头像拖动即可（移动超过 5px 才算拖，不会误触打开面板）；拖动时面板自动收起。位置存在 `localStorage` 的 `dsh-cyui-widget-pos`，重载后恢复。
+- **键盘**：聚焦挂件后方向键每次 12px，按住 Shift 每次 48px；Enter / 空格打开面板。
+- **归位**：面板里的「挂件归位」清掉自定义位置，回到默认（右下角偏上，避开 `dsh-whale-widget` 的角色）。
+- **素材**：头像复制自本机 `dsh-whale-widget` 当前的自定义角色 `roles/role_mw213u7e_bkpn41/image.png`，缩到 256×256 WebP（12 KB）后内联进 `lib/client.js`。想换图就替换 `assets/satone-chibi.webp` 并重跑构建；不改另一个插件的文件。
+
+面板里的控件：
 
 | 控件 | 说明 |
 |---|---|
@@ -37,10 +46,10 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 ### 深色为底，聪音着色
 
 - 基底：DSH 0.4.0 的 `body[data-ds-dark-theme]` 深色令牌（149 个，含 135 个 alias 与 14 个 specific），以 `assets/tokens.json` 为唯一真源；131 个被重新着色，加上 15 个玻璃 / 设置 / 引导类令牌，共 164 个。
-- 文字：主文字 `#f3eef9`、次文字 `#d4cce4`、三级 `#b9afcd`、说明 `#a79ec0`——在 82% 的深紫底上即使透出亮壁纸也保持可读。
-- 表面透明度收敛为一套：会话底 `rgba(19,16,29,.82)`、侧栏 `rgba(15,13,24,.86)`、输入卡片 `rgba(32,28,46,.94)`；菜单、弹窗、浮层用不透明的深紫（`#221d33` 等）。
+- 文字：主文字 `#f3eef9`、次文字 `#d4cce4`、三级 `#b9afcd`、说明 `#a79ec0`——在 70% 的深紫底上即使透出亮壁纸，靠暗边 + 紫晕也保持可读。
+- 表面透明度收敛为一套：会话底 `rgba(19,16,29,.70)`、侧栏 `rgba(15,13,24,.78)`、输入卡片 `rgba(32,28,46,.94)`；菜单、弹窗、浮层用不透明的深紫（`#221d33` 等）。
 - 令牌以 CSSOM 内联 `important` 重写到 `<body>`。宿主内置的 light / dark 主题令牌是空对象——它们的配色来自样式表；自定义主题才通过 `theme.register` 的 `tokens` 生效。
-- 切换逻辑：选宿主主题时，把宿主新快照里的令牌值写回（我们多出来的 15 个移除），并停用本主题的样式与覆盖层；选回聪音时重新写入 164 个令牌并开启绘制层。
+- 切换逻辑：选宿主主题时，把宿主新快照里的令牌值写回（我们多出来的 15 个移除），并停用本主题的样式与覆盖层（装饰 root、交互 dock、挂件、流光一起隐藏）；选回聪音时重新写入 164 个令牌并开启全部绘制层。
 
 ### 会动的部分，克制
 
@@ -48,13 +57,13 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 |---|---|---|
 | 指针冷光 | 全局，跟随鼠标 | 560px 紫 / 青径向光，`translate3d` + `rAF` 合帧 |
 | 滚读进度 | 顶部 2px | 青→紫→品红渐变 |
-| 数据流 | 侧栏 | 34px 间距的青色细线，5.5s 上行 |
-| 霓虹流光 | 侧栏与对话区的分界线 | 24% 高的光带，6.5s 下行，压在 2px 宽的线上 |
+| 侧栏流光 | 侧栏整面 | 32px 间距的青色细线 + 256px 循环的宽幅紫 / 青 / 粉扫光带，11s 向下无缝流动 |
+| 霓虹边光 | 侧栏右边框 | 3px 渐变边，叠一束青紫下行（6s）与一束粉紫上行（16% 高）的反向光束，带双色 drop-shadow |
 | 电磁边 | 菜单行 / 会话行 | 左缘数据轨常驻，hover 时通电、外框、内发光、光带横滚 |
 | 取景框 | 四角 | 16px 直角括号 |
 | 数据网格 | 整个窗口 | 36px 网格，径向遮罩只留边缘，26s 缓漂 |
 
-全部是 `background-image` / `box-shadow` / `background-position` 动画。**没有一条碰布局**——最坏情况是多一点光，不会点不动。
+全部是 `background-image` / `box-shadow` / `background-position` / `transform` 动画。**没有一条碰布局**——最坏情况是多一点光，不会点不动。侧栏的 `position` 是 `static`，所以流光不挂在它的伪元素上：改为自有 dock（z-index 60、`pointer-events:none`）里一块 `.cyui-rail-flow`，用 JS 读侧栏的 `getBoundingClientRect()`（再加 `ResizeObserver`）贴合位置，不修改宿主的定位与层级。
 
 ### 启幕像接一通电话
 
@@ -88,7 +97,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui
 要固定到某个版本就加 tag：
 
 ```powershell
-dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.0.0
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.0
 ```
 
 包里的 `lib/client.js` 是构建好的，git 安装不需要本地编译，也不会运行任何构建脚本。
@@ -96,7 +105,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.0.0
 备选：从 Release 下载 tarball 后安装。
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.0.0/dsh-cyui-3.0.0.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.0/dsh-cyui-3.1.0.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
@@ -106,8 +115,8 @@ dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/
 上一版曾在宿主元素上写 `overflow: hidden` / `isolation` / `position` / 超高 `z-index`，把整个窗口的交互锁死。现在的铁律：
 
 - 只改画出来的东西：`color`、`background-color`、`background-image`、`box-shadow`、`border-color`；**不碰布局 / 定位 / overflow**
-- 自有元素一律 `pointer-events: none`，`z-index ≤ 5`；背景面板与按钮放在自有覆盖层里，`pointer-events: auto`
-- 不覆盖宿主子组件的背景色；新方案只让 `mP3x-q_frame` 与 Windows 下的 `mP3x-q_centerCol` 让出填充，其余全由令牌驱动
+- 自有元素一律 `pointer-events: none`；装饰 root 的 `z-index` 为 1，交互 dock 为 60（仍低于宿主动画 / 弹窗的 1000 级）；只有挂件与背景面板 `pointer-events: auto`
+- 不覆盖宿主子组件的背景色；新方案只让 `mP3x-q_frame`、Windows 下的 `mP3x-q_centerCol` 与侧栏内层 `wtg9ga_root` 让出填充（后两者都会把同一底色再铺一遍），其余全由令牌驱动
 - CSS 由 `<style>` 的 `media` 属性启停（`"not all"` ↔ `"all"`）；`HTMLStyleElement` 没有可用的 `.disabled` 属性（那是 `CSSStyleSheet` 的），实测无效
 
 ### 实际踩过的三个坑
@@ -121,6 +130,7 @@ dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/
 ### 令牌的真相
 
 - 内置 `light` / `dark` 的 `tokens` 是空对象 `{}`，配色完全来自主题包里的 `body{…}` 与 `body[data-ds-dark-theme]{…}` 两段样式表（各 157 条声明）。
+- 0.4.0 的 `mP3x-q_sidebarCol` 计算后的 `position` 是 `static`，所以任何挂在它身上的绝对定位伪元素都不可靠；流光必须在自有层里按实测矩形绘制。
 - 自定义主题通过 `theme.register({ id, colorScheme: "dark", tokens })` 提供令牌；`ThemePresenter.apply(snapshot)` 每次先把上一次的 `appliedTokens` 逐个 `removeProperty`，再 `body.style.setProperty(name, value)`（无优先级）。
 - 外观行的 slot 目录里说「复用已发布的 id 会替换它」，实际需要配合 `priority` 才能覆盖内置行。
 
@@ -153,5 +163,5 @@ python scripts/make-icon.py   # 改脚本里的 SRC 路径为新图片
 
 菜单里的四个物件图标（水杯 / 企鹅 / 猫耳耳机 / 收音机）是 `scripts/pixel-art.py` 逐像素画的原创图，16×16。
 
-包内不含任何第三方图片素材：壁纸由使用者导入，不进包。
+包内不含壁纸图片，壁纸由使用者导入。**可拖动挂件使用的 256px 头像**（`assets/satone-chibi.webp`，构建时内联）是使用者自己选定的 `dsh-whale-widget` 自定义角色图的缩小副本，不是作者原创，也不表示对原图主张著作权；它是可以替换的：换掉该文件并重跑 `node scripts/build-client.mjs` 即可。
 

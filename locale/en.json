@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "CYUI",
-    "description": "Reworks DSH's built-in dark theme in CYUI (Satone) colours, adds a CYUI option to Appearance and makes it the startup default. Highlights: DSH's own dark tokens as the base, custom wallpaper, pointer glow, data-stream accents and a call-style launch screen."
+    "description": "Reworks DSH's built-in dark theme in CYUI (Satone) colours and makes it the startup default. More visible wallpaper, flowing sidebar and border lights, violet-rimmed text, and a draggable Satone pendant that opens the wallpaper importer."
   }
 }

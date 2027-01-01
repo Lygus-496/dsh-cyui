@@ -51,7 +51,8 @@ const assets = {
   __CUP_PNG__: ["pixel/cup.png", "image/png"],
   __PENGUIN_PNG__: ["pixel/penguin.png", "image/png"],
   __CATEAR_PNG__: ["pixel/catear-headset.png", "image/png"],
-  __RADIO_PNG__: ["pixel/radio.png", "image/png"]
+  __RADIO_PNG__: ["pixel/radio.png", "image/png"],
+  __SATONE_PNG__: ["satone-chibi.webp", "image/webp"]
 };
 
 let body = read(TEMPLATE);

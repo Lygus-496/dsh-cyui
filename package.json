@@ -1,7 +1,7 @@
 {
   "name": "dsh-cyui",
-  "version": "3.0.0",
-  "description": "给 DeepSeek Harness 的深色主题换上聪音配色：外观里可选「聪音」并默认启用；保留可导入壁纸（缩放／填充／压暗）、指针光、数据流与来电启幕。",
+  "version": "3.1.0",
+  "description": "给 DeepSeek Harness 的深色主题换上聪音配色：外观里可选「聪音」并默认启用；壁纸更通透、侧栏与边框有流动光效、文字带紫晕柔边；右下角是可拖动的聪音头像挂件，点击即可导入自定义壁纸。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
