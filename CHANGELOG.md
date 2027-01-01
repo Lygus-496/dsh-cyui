@@ -1,5 +1,13 @@
 # 更新记录
 
+## 3.1.1 — 流光回到选中的侧栏按钮上
+
+- **撤回整面侧栏流光**：3.1.0 的侧栏细线与宽幅扫光带全部移除，`.cyui-rail-flow` 不再有任何背景或动画；侧栏保持干净，壁纸透出不受影响。
+- **选中按钮流光**：单个选中行（会话条目 `div[role=treeitem][aria-selected=true]`、导航项 `aria-current=page` 等）得到 240% 宽的紫 / 青 / 粉高光带，`background-position` 以 3.2s 循环横掠按钮自身，并保留左侧青色轨道与柔和外发光；悬停其它行预览同款光带（1.8s）。JS 给唯一选中的行加 `data-cyui-current`。
+- **修复会话行标记**：0.4.0 的会话条目是 `div[role=treeitem]`（不是 button/a），旧选择器漏掉了它们；现在把 `role=treeitem` / `role=option` 纳入 `[data-cyui-row]`，并跳过已标记行里的嵌套按钮。
+- **边框流光保留**：右边框仍是 3px 渐变边 + 青紫下行 / 粉紫上行两束反向光束（6s 循环）；自有覆盖层只剩这条边光。
+- **验证**：真实 DSH 0.4.0-rc.2 Web 宿主实测——整面覆盖层 `background-image:none`、`animation:none`；选中行『新会话』带 `data-cyui-current`、`animation: cyui-rowscan`（3.2s）、`background-position` 持续变化；边框 ribbon 仍移动；外观四选一切换与挂件交互回归通过。
+
 ## 3.1.0 — 流光、通透壁纸、紫晕文字与聪音挂件
 
 - **侧栏流光**：在自有交互 dock（z-index 60，`pointer-events:none`）里加一块由 JS 实测侧栏矩形驱动的 `.cyui-rail-flow` 覆盖层（32px 细青线 + 256px 循环的宽幅紫 / 青 / 粉扫光带，11s 向下流动）；侧栏右边框叠 3px 渐变边 + 青紫下行与粉紫上行两束反向光束（6s 循环）。宿主侧栏是 `position:static`，所以不再依赖它的伪元素；实测覆盖层与侧栏 280×804 完全对齐且 `background-position` 持续变化。

@@ -2,7 +2,7 @@
 
 > 给 DeepSeek Harness 换上聪音配色的深色外观：紫、青、粉，加上你自己的背景图。
 
-CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底，换上聪音（Satone）的配色元素。外观设置里多了一个「聪音」选项，启动默认就是它；选浅色 / 深色 / 跟随系统时完整让位给宿主主题。背景图透出得更明显，侧栏有流动的光束与霓虹边光，文字带暗边与紫色内晕，右下角还有一枚可拖动的聪音头像挂件，点它就能换壁纸。
+CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底，换上聪音（Satone）的配色元素。外观设置里多了一个「聪音」选项，启动默认就是它；选浅色 / 深色 / 跟随系统时完整让位给宿主主题。背景图透出得更明显，侧栏**选中的那个按钮**自带流动光带、右边框有霓虹边光，文字带暗边与紫色内晕，右下角还有一枚可拖动的聪音头像挂件，点它就能换壁纸。
 
 包内不含壁纸图片（由你导入）；只内联了一张 256px 的聪音挂件小像（12 KB，见下方「聪音头像挂件」）。
 
@@ -19,7 +19,7 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 - **底色是 DSH 自己的深色**：宿主 0.4.0 的 149 个深色令牌全部纳入，共 164 个令牌，其中 141 个染成聪音的紫 / 青 / 粉。
 - **表面只有一层**：只让外壳 `frame` / `centerCol` 与侧栏内层 `wtg9ga_root` 让出底色；会话根 70%、侧栏 78%、输入卡片 94%。输入区、按钮、气泡、弹窗、菜单都回到宿主自己的组件样式；也不再叠加自造的色块。
 - **文字紫晕**：会话根与侧栏的文字继承一圈硬暗边 + 紫色内晕（`0 1px 1px rgba(8,6,14,.95)`、`0 0 2px rgba(8,6,14,.9)`、`0 0 10px rgba(167,139,250,.42)`、`0 0 22px rgba(124,92,240,.24)`）；输入框占位文字单独提亮到 `#c9bfe0`。这是壁纸能更通透的前提。
-- **壁纸存在感**：会话壁纸可见度从约 18% 提到约 30%，侧栏从「两层同色叠加几乎不透明」变成一层 78% 的侧栏底，约 22% 的壁纸透出。
+- **壁纸存在感**：会话壁纸可见度从约 18% 提到约 30%，侧栏从「两层同色叠加几乎不透明」变成一层 78% 的侧栏底，约 22% 的壁纸透出；侧栏只在右侧边框和选中按钮上发光，不再铺整面流光。
 - **状态色也换成了聪音系**：成功薄荷青、错误玫红、警告珊瑚粉、链接青色、主按钮紫罗兰。
 
 ### 背景是你自己的：聪音头像挂件
@@ -57,13 +57,16 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 |---|---|---|
 | 指针冷光 | 全局，跟随鼠标 | 560px 紫 / 青径向光，`translate3d` + `rAF` 合帧 |
 | 滚读进度 | 顶部 2px | 青→紫→品红渐变 |
-| 侧栏流光 | 侧栏整面 | 32px 间距的青色细线 + 256px 循环的宽幅紫 / 青 / 粉扫光带，11s 向下无缝流动 |
-| 霓虹边光 | 侧栏右边框 | 3px 渐变边，叠一束青紫下行（6s）与一束粉紫上行（16% 高）的反向光束，带双色 drop-shadow |
+| 选中按钮流光 | 侧栏中当前选中的按钮 | 按钮自身 240% 宽的紫 / 青 / 粉高光带以 3.2s 循环横掠（会话条目的 `div[role=treeitem][aria-selected=true]` 与导航项的 `aria-current=page` 都识别）；悬停其它按钮预览同款光带（1.8s）。**整面侧栏不再铺流光**，壁纸保持干净 |
+| 霓虹边光 | 侧栏右边框 | 3px 渐变边，叠一束青紫下行与一束粉紫上行的反向光束（6s 循环），带双色 drop-shadow |
 | 电磁边 | 菜单行 / 会话行 | 左缘数据轨常驻，hover 时通电、外框、内发光、光带横滚 |
 | 取景框 | 四角 | 16px 直角括号 |
 | 数据网格 | 整个窗口 | 36px 网格，径向遮罩只留边缘，26s 缓漂 |
 
-全部是 `background-image` / `box-shadow` / `background-position` / `transform` 动画。**没有一条碰布局**——最坏情况是多一点光，不会点不动。侧栏的 `position` 是 `static`，所以流光不挂在它的伪元素上：改为自有 dock（z-index 60、`pointer-events:none`）里一块 `.cyui-rail-flow`，用 JS 读侧栏的 `getBoundingClientRect()`（再加 `ResizeObserver`）贴合位置，不修改宿主的定位与层级。
+全部是 `background-image` / `box-shadow` / `background-position` / `transform` 动画。**没有一条碰布局**——最坏情况是多一点光，不会点不动。
+
+- **按钮流光**直接画在按钮自身（`background-image` + `background-position` 动画），由 JS 给当前选中行加唯一的 `data-cyui-current`。宿主 0.4.0 的会话行是 `div[role=treeitem][aria-selected]`（不是 button/a），所以行标记选择器里加入了 `role=treeitem` / `role=option`，并跳过已标记行内部的嵌套按钮。
+- **边框流光**挂在自有 dock（z-index 60、`pointer-events:none`）里的 `.cyui-rail-flow::after`，用 JS 读侧栏的 `getBoundingClientRect()`（加 `ResizeObserver`）贴合位置；覆盖层本身没有任何背景，只负责右边框 3px 的光带，不修改宿主的定位与层级。
 
 ### 启幕像接一通电话
 
@@ -97,7 +100,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui
 要固定到某个版本就加 tag：
 
 ```powershell
-dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.0
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.1
 ```
 
 包里的 `lib/client.js` 是构建好的，git 安装不需要本地编译，也不会运行任何构建脚本。
@@ -105,7 +108,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.0
 备选：从 Release 下载 tarball 后安装。
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.0/dsh-cyui-3.1.0.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.1/dsh-cyui-3.1.1.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
@@ -130,7 +133,7 @@ dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/
 ### 令牌的真相
 
 - 内置 `light` / `dark` 的 `tokens` 是空对象 `{}`，配色完全来自主题包里的 `body{…}` 与 `body[data-ds-dark-theme]{…}` 两段样式表（各 157 条声明）。
-- 0.4.0 的 `mP3x-q_sidebarCol` 计算后的 `position` 是 `static`，所以任何挂在它身上的绝对定位伪元素都不可靠；流光必须在自有层里按实测矩形绘制。
+- 0.4.0 的 `mP3x-q_sidebarCol` 计算后的 `position` 是 `static`，所以任何挂在它身上的绝对定位伪元素都不可靠；边框流光必须在自有层里按实测矩形绘制。会话条目是 `div[role=treeitem][aria-selected=true|false]`（高 32px），旧的行标记只查 `button/a/role=button` 会漏掉它们，现已纳入并跳过行内嵌套按钮。
 - 自定义主题通过 `theme.register({ id, colorScheme: "dark", tokens })` 提供令牌；`ThemePresenter.apply(snapshot)` 每次先把上一次的 `appliedTokens` 逐个 `removeProperty`，再 `body.style.setProperty(name, value)`（无优先级）。
 - 外观行的 slot 目录里说「复用已发布的 id 会替换它」，实际需要配合 `priority` 才能覆盖内置行。
 
