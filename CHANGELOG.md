@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2.2.3 — 提亮低对比度的说明文字
+
+- 对亮壁纸不可见的说明类文字提亮：`label-tertiary` #b0a6c0→#ded7ea、`label-caption` #a297b4→#cdc4dc、`label-dimmed` #6e6479→#a79ec0、`markdown-placeholder` / `markdown-citation` / `hovercard-label-tertiary` / `label-primary-bluish` 同步提亮。
+- 回退 2.3.0 的「卡片全透明 + 仅输入区衬底」改动（更怪），恢复到 2.2.2 的卡片径向渐变方案。
+
 ## 2.2.2 — 输入卡片边界柔化
 
 - 卡片底色由硬边改为径向渐变：中心 52% → 边缘渐隐到 0，再加一圈 `0 0 28px 10px rgba(14,11,20,.30)` 的柔和外晕，与壁纸之间没有可见分界线，压暗时也不会出现突兀深色块。
