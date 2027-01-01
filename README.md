@@ -24,13 +24,14 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 - **插件市场也铺同款底色**：`dshmarket` 的外层 `nUhMVa_panelHost` 与根 `[data-dsh-market-root]` 都铺 `#15111f` 不透明底，整页（含顶部 28px 留白）以及以弹窗内嵌方式打开的市场都不再有壁纸穿透；市场字体、卡片、标签与配色仍由它自己决定。
 - **状态色也换成了聪音系**：成功薄荷青、错误玫红、警告珊瑚粉、链接青色、主按钮紫罗兰。
 
-### 背景是你自己的：聪音头像挂件
+### 背景是你自己的：左下角上传小图标 + 可展开的聪音挂件
 
-右下角是一枚 74px 的圆形聪音头像挂件（头像 + 渐变描边 + 上传角标）。**点它**打开背景面板，面板会自动贴在挂件上方；上方放不下时改在下方，并始终留在视口内。
+**默认只保留主区域左下角的一个 32px 圆形上传小图标**（紫 / 青 / 粉渐变 + 白色上传箭头）：紧邻侧栏右缘向右 16px、距窗口底部 16px。聪音大头像默认隐藏——不挡壁纸，也不与右下角的小鲸鱼挂件重叠。
 
-- **拖动**：按住头像拖动即可（移动超过 5px 才算拖，不会误触打开面板）；拖动时面板自动收起。位置存在 `localStorage` 的 `dsh-cyui-widget-pos`，重载后恢复。
-- **键盘**：聚焦挂件后方向键每次 12px，按住 Shift 每次 48px；Enter / 空格打开面板。
-- **归位**：面板里的「挂件归位」清掉自定义位置，回到默认（右下角偏上，避开 `dsh-whale-widget` 的角色）。
+- **点上传小图标**：打开背景面板，面板自动贴在图标上方并在视口内。
+- **显示聪音挂件**：面板里的「显示聪音挂件」展开 74px 圆形聪音头像挂件（渐变描边 + 上传角标），按钮随之变成「隐藏聪音挂件」；再点即收起回小图标。
+- **展开时可拖动**：按住头像拖动即可（移动超过 5px 才算拖，不会误触打开面板）；拖动时面板自动收起。位置存在 `localStorage` 的 `dsh-cyui-widget-pos`，重载后恢复。键盘聚焦后方向键每次 12px、Shift 每次 48px；面板里的「挂件归位」回到默认右下偏上位置（避开小鲸鱼挂件）。
+- **隐藏时保留记忆**：收起后只显示左下角小图标（不参与拖动）；大头像上次的位置仍保存着，重新显示时回到上次位置。模式存在 `dsh-cyui-widget-mode`（缺省 `mini`，可选 `pendant`）。
 - **素材**：头像复制自本机 `dsh-whale-widget` 当前的自定义角色 `roles/role_mw213u7e_bkpn41/image.png`，缩到 256×256 WebP（12 KB）后内联进 `lib/client.js`。想换图就替换 `assets/satone-chibi.webp` 并重跑构建；不改另一个插件的文件。
 
 面板里的控件：
@@ -102,7 +103,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui
 要固定到某个版本就加 tag：
 
 ```powershell
-dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.3
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.4
 ```
 
 包里的 `lib/client.js` 是构建好的，git 安装不需要本地编译，也不会运行任何构建脚本。
@@ -110,7 +111,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.3
 备选：从 Release 下载 tarball 后安装。
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.3/dsh-cyui-3.1.3.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.4/dsh-cyui-3.1.4.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。

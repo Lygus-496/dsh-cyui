@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "CYUI",
-    "description": "Reworks DSH's built-in dark theme in CYUI (Satone) colours and makes it the startup default. More visible wallpaper, a flowing light on the selected sidebar button and on the rail border, violet-rimmed text, and a draggable Satone pendant that opens the wallpaper importer."
+    "description": "Reworks DSH's built-in dark theme in CYUI (Satone) colours and makes it the startup default. More visible wallpaper, a flowing light on the selected sidebar button and the rail border, violet-rimmed text, and a compact upload icon at the bottom-left of the main pane; the Satone portrait pendant can be expanded or hidden from the wallpaper panel."
   }
 }
