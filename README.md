@@ -1,8 +1,8 @@
 # CYUI
 
-> 给 DeepSeek Harness 的窗口换一个房间：雨夜、灯、和一点赛博。
+> 给 DeepSeek Harness 换上聪音配色的深色外观：紫、青、粉，加上你自己的背景图。
 
-不是换配色。配色只改颜色，CYUI 改的是「这个窗口待在什么地方」——一张你自己选的背景图，一层压暗的暗角，一束跟着鼠标走的暖光，一条沿侧栏缓慢上行的数据流。界面还是那个界面，但坐进去的感觉变了。
+CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底，换上聪音（Satone）的配色元素。外观设置里多了一个「聪音」选项，启动默认就是它；选浅色 / 深色 / 跟随系统时完整让位给宿主主题。背景图、指针光与数据流装饰仍然保留。
 
 **包里不含任何图片。** 壁纸由你导入，装上是深紫渐变底，不会出现"图丢了"的空洞感。
 
@@ -11,6 +11,14 @@
 <sub>图标为 AI 生成的图像，非原创手绘，详见文末「许可」。</sub>
 
 ## 特点
+
+### 外观里的第四个选项：聪音
+
+设置 → 通用设置 → 外观：浅色 / 深色 / 跟随系统 / **聪音**。默认启动即「聪音」，选择保存在本机（`localStorage` 的 `dsh-cyui-appearance`），重载后保持；选其它三项时主题完整让位给宿主。
+
+- **底色是 DSH 自己的深色**：宿主 0.4.0 的 149 个深色令牌全部纳入，共 164 个令牌，其中 141 个染成聪音的紫 / 青 / 粉。
+- **表面只有一层**：只让外壳 `frame` / `centerCol` 让出底色；会话根 82%、侧栏 86%、输入卡片 94%。输入区、按钮、气泡、弹窗、菜单都回到宿主自己的组件样式，不再有叠加的色块、径向输入卡或文字投影。
+- **状态色也换成了聪音系**：成功薄荷青、错误玫红、警告珊瑚粉、链接青色、主按钮紫罗兰。
 
 ### 背景是你自己的
 
@@ -23,25 +31,22 @@
 | 填充 | 铺满（裁切）/ 完整（留边）/ 拉伸铺满 / 平铺 |
 | 对齐 | 居中 / 顶部 / 底部 / 靠左 / 靠右 |
 | 压暗 | 0–80，越高图案越沉、文字越清楚 |
-| 磨砂 | 0–24px，骨架层与输入框的 `backdrop-filter`，默认关闭以免吃 GPU |
 
 图片和参数都存在本机 `localStorage`，**重启自动恢复**，不用每次重新导入。状态行会如实告诉你结果——`已保存 320 KB · 重启后仍在`，或 `图片过大，浏览器存不下；已临时应用`。
 
-### 只有一套配色，但覆盖三层
+### 深色为底，聪音着色
 
-主题 `cyui`，**163 个令牌**：141 个 `--dsw-alias-*` 加 22 个 `--dsw-specific-*`。
-
-早先有夜/晨两套，取消了：切换后总有些页面只覆盖了一半，看起来是花的。现在只有一套深紫配暖灯，所有页面一致。
-
-覆盖三层是关键——只改 alias 的时候，菜单、输入框、提示气泡、侧栏玻璃都还是宿主的浅色，因为它们读的是 specific 层。
-
-令牌不只是提交给主题服务——还用 CSSOM 以 `important` 重写一遍。宿主的主题服务会在启动时把存储的配色**以内联 important 写在 `<body>` 上**，样式表里的 `!important` 压不过它；后写的内联声明才赢。这是重启后颜色不回退的关键。
+- 基底：DSH 0.4.0 的 `body[data-ds-dark-theme]` 深色令牌（149 个，含 135 个 alias 与 14 个 specific），以 `assets/tokens.json` 为唯一真源；131 个被重新着色，加上 15 个玻璃 / 设置 / 引导类令牌，共 164 个。
+- 文字：主文字 `#f3eef9`、次文字 `#d4cce4`、三级 `#b9afcd`、说明 `#a79ec0`——在 82% 的深紫底上即使透出亮壁纸也保持可读。
+- 表面透明度收敛为一套：会话底 `rgba(19,16,29,.82)`、侧栏 `rgba(15,13,24,.86)`、输入卡片 `rgba(32,28,46,.94)`；菜单、弹窗、浮层用不透明的深紫（`#221d33` 等）。
+- 令牌以 CSSOM 内联 `important` 重写到 `<body>`。宿主内置的 light / dark 主题令牌是空对象——它们的配色来自样式表；自定义主题才通过 `theme.register` 的 `tokens` 生效。
+- 切换逻辑：选宿主主题时，把宿主新快照里的令牌值写回（我们多出来的 15 个移除），并停用本主题的样式与覆盖层；选回聪音时重新写入 164 个令牌并开启绘制层。
 
 ### 会动的部分，克制
 
 | 效果 | 位置 | 做法 |
 |---|---|---|
-| 指针暖光 | 全局，跟随鼠标 | 560px 径向光，`translate3d` + `rAF` 合帧 |
+| 指针冷光 | 全局，跟随鼠标 | 560px 紫 / 青径向光，`translate3d` + `rAF` 合帧 |
 | 滚读进度 | 顶部 2px | 青→紫→品红渐变 |
 | 数据流 | 侧栏 | 34px 间距的青色细线，5.5s 上行 |
 | 霓虹流光 | 侧栏与对话区的分界线 | 24% 高的光带，6.5s 下行，压在 2px 宽的线上 |
@@ -83,7 +88,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui
 要固定到某个版本就加 tag：
 
 ```powershell
-dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v2.1.2
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.0.0
 ```
 
 包里的 `lib/client.js` 是构建好的，git 安装不需要本地编译，也不会运行任何构建脚本。
@@ -91,38 +96,33 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v2.1.2
 备选：从 Release 下载 tarball 后安装。
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v2.1.5/dsh-cyui-2.1.5.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.0.0/dsh-cyui-3.0.0.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
 
-## 兼容性是这一路最花功夫的部分
+## 兼容性笔记（DSH 0.4.0-rc.2 实测）
 
-上一版曾把整个窗口的交互锁死——原因是在宿主元素上写了 `overflow: hidden` / `isolation` / `position` / 超高 `z-index`。现在的铁律：
+上一版曾在宿主元素上写 `overflow: hidden` / `isolation` / `position` / 超高 `z-index`，把整个窗口的交互锁死。现在的铁律：
 
-- 只改画出来的东西：`color`、`background-color`、`background-image`、`box-shadow`、`border-color`、`backdrop-filter`
-- 自有元素一律 `pointer-events: none`，`z-index ≤ 5`
-- 不覆盖宿主容器的背景（曾经把余额小鲸鱼挂件涂成黑块）
-- 选择器先定位到侧栏/对话区再匹配，且只认矮行
-- `<html data-dsh-cyui="off">` 一键关停所有效果
+- 只改画出来的东西：`color`、`background-color`、`background-image`、`box-shadow`、`border-color`；**不碰布局 / 定位 / overflow**
+- 自有元素一律 `pointer-events: none`，`z-index ≤ 5`；背景面板与按钮放在自有覆盖层里，`pointer-events: auto`
+- 不覆盖宿主子组件的背景色；新方案只让 `mP3x-q_frame` 与 Windows 下的 `mP3x-q_centerCol` 让出填充，其余全由令牌驱动
+- CSS 由 `<style>` 的 `media` 属性启停（`"not all"` ↔ `"all"`）；`HTMLStyleElement` 没有可用的 `.disabled` 属性（那是 `CSSStyleSheet` 的），实测无效
 
-### 实测过的宿主覆盖点
+### 实际踩过的三个坑
 
-下面这些类名不是从文档抄的，是在真机上逐层打点测出来的。宿主升级后哪里又亮起来，先对照这张表。
-
-| 目标 | 类名（哈希会变，用后缀匹配） | 为什么必须这样写 |
+| 现象 | 原因 | 处理 |
 |---|---|---|
-| 应用骨架 | `*_frame`、`*_centerCol` | 用 `background: var(--dsw-alias-bg-base)`，变量可能被内联 important 覆盖 → 改为直接设 `background-color` 属性 |
-| 对话区 | `an3WzG_root`、`an3WzG_scrollBody` | 同上，且内部还有滚动容器 |
-| 输入框 | `an3WzG_composerSeat`、`composerStack`、`GRgSLq_card` | 座位深了不代表内容深；`_card` 与 composer 无关，必须从子树里定位 |
-| 消息气泡 | `LOmm4q_bubble` | 底色 `rgb(237,243,254)` 浅蓝白，与 `bg-base` 无关，只能按气泡自己的类名覆盖 |
-| 浮层 | `[role="dialog"]`、`_modal`、`_popover` | 不能清成透明；也不能用宽泛的 `menu`，会刷到侧栏 |
-| 标题栏 / 侧栏 | `*_frame:before`、`wtg9ga_root` | Windows 下用 `--dsw-specific-sidebar-fill`，不是 `bg-base` |
+| 外观行没出现，控制台报 `already has an entry with id "appearance"` | list slot 的同 id 必须用**不同且更低**的 priority 才能覆盖 | `ctx.slots.register({ name: "settings.general.item", id: "appearance", priority: -1, order: 10 }, CyuiAppearanceRow)` |
+| 默认启动变浅色、`<body>` 上没有任何令牌 | 布局的 `ThemePresenter` 监听器注册在插件之后；在 `theme/change` 里同步 `setTheme("cyui")` 会被外层旧快照覆盖 | 把重申推迟到当前 emit 之后的微任务（`queueMicrotask`），等宿主 `adopt()` 完成再切回 |
+| 切到宿主主题后残留 CYUI 颜色 | 我们写入的是内联 `important`，内置主题令牌为空不会覆盖它们 | 退出时按宿主快照逐个写回值（没有的键 `removeProperty`），再停用样式与覆盖层 |
 
-两条通用原则：
+### 令牌的真相
 
-1. **属性 > 变量** —— 任何 `var()` 驱动的填充都可能被内联 important 改写。
-2. **限定祖先** —— `_root` `_card` `_header` 这类后缀到处都有，必须挂在具体子树上。
+- 内置 `light` / `dark` 的 `tokens` 是空对象 `{}`，配色完全来自主题包里的 `body{…}` 与 `body[data-ds-dark-theme]{…}` 两段样式表（各 157 条声明）。
+- 自定义主题通过 `theme.register({ id, colorScheme: "dark", tokens })` 提供令牌；`ThemePresenter.apply(snapshot)` 每次先把上一次的 `appliedTokens` 逐个 `removeProperty`，再 `body.style.setProperty(name, value)`（无优先级）。
+- 外观行的 slot 目录里说「复用已发布的 id 会替换它」，实际需要配合 `priority` 才能覆盖内置行。
 
 ## 更新记录
 

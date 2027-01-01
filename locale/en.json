@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "CYUI",
-    "description": "Turns the window into a room: an importable wallpaper layer with fill, dim and frost controls, a pointer lamp, cyber data effects, and a call-style launch screen. No bundled artwork."
+    "description": "Reworks DSH's built-in dark theme in CYUI (Satone) colours, adds a CYUI option to Appearance and makes it the startup default. Highlights: DSH's own dark tokens as the base, custom wallpaper, pointer glow, data-stream accents and a call-style launch screen."
   }
 }

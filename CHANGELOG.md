@@ -1,5 +1,15 @@
 # 更新记录
 
+## 3.0.0 — 以 DSH 深色为底的聪音外观
+
+- **新基底**：改用 DeepSeek Harness 0.4.0 自带的深色令牌（149 个）为底，共 164 个令牌，其中 141 个染成聪音的紫 / 青 / 粉；旧的自定义半透明色板与全部结构性覆盖（中栏衬底、径向输入卡、透明按钮、气泡重染、文字投影、`backdrop-filter`）已删除。
+- **克制的层级**：只让外壳 `frame` / `centerCol` 让出底色；会话根 82%、侧栏 86%、输入卡片 94%；输入区、按钮、气泡、弹窗、菜单全部回到宿主自己的组件样式。文字主色 `#f3eef9`、次色 `#d4cce4`、三级 `#b9afcd`、说明 `#a79ec0`。
+- **外观新增四选一**：以 `settings.general.item` 的 `appearance` 单元格注册（`priority: -1` 覆盖宿主行），渲染 浅色 / 深色 / 跟随系统 / 聪音，渐变猫耳耳机图标；不依赖宿主哈希类名。
+- **默认启动为聪音**：偏好保存在 `localStorage` 的 `dsh-cyui-appearance`（缺省 `cyui`）；选宿主三项时写回宿主快照的令牌值、停用本主题样式与覆盖层，并从这些主题切回时按新快照重建。
+- **宿主时序修复**：布局的 `ThemePresenter` 监听器注册在插件之后，`adopt()` 可能在启动后把偏好改回已保存的宿主主题；现在把重申推迟到当前 `theme/change` emit 之后的微任务，并把样式启停改为 `<style>.media`（`.disabled` 无效）。
+- **清理**：移除开发期诊断采集（`cyui-diag` / `cyui-diag2`）、校验标记与已失效的「磨砂」滑杆；修复插件卸载时未清理样式 / 覆盖层 / 外观行的问题。
+- **验证**：在 0.4.0-rc.2 的真实 Web 宿主（隔离的 `cyuismoke` profile）中验证了默认启用、外观行渲染、四选项切换、重载后持久化；另用无头 Chrome + 假主题 / 插槽服务的组件级集成测试（51 项断言）覆盖切换与卸载路径。
+
 ## 2.2.3 — 提亮低对比度的说明文字
 
 - 对亮壁纸不可见的说明类文字提亮：`label-tertiary` #b0a6c0→#ded7ea、`label-caption` #a297b4→#cdc4dc、`label-dimmed` #6e6479→#a79ec0、`markdown-placeholder` / `markdown-citation` / `hovercard-label-tertiary` / `label-primary-bluish` 同步提亮。

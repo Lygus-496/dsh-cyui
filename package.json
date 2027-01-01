@@ -1,7 +1,7 @@
 {
   "name": "dsh-cyui",
-  "version": "2.2.3",
-  "description": "给 DeepSeek Harness 的窗口换一个房间：可导入的背景层（缩放/填充/压暗/磨砂）、指针暖光、赛博数据流、来电式启幕。包内不含图片。",
+  "version": "3.0.0",
+  "description": "给 DeepSeek Harness 的深色主题换上聪音配色：外观里可选「聪音」并默认启用；保留可导入壁纸（缩放／填充／压暗）、指针光、数据流与来电启幕。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
