@@ -20,6 +20,8 @@ CYUI 现在是一个正式的深色外观：以 DSH 自带的深色令牌为底�
 - **表面只有一层**：只让外壳 `frame` / `centerCol` 与侧栏内层 `wtg9ga_root` 让出底色；会话根 70%、侧栏 78%、输入卡片 94%。输入区、按钮、气泡、弹窗、菜单都回到宿主自己的组件样式；也不再叠加自造的色块。
 - **文字紫晕**：会话根与侧栏的文字继承一圈硬暗边 + 紫色内晕（`0 1px 1px rgba(8,6,14,.95)`、`0 0 2px rgba(8,6,14,.9)`、`0 0 10px rgba(167,139,250,.42)`、`0 0 22px rgba(124,92,240,.24)`）；输入框占位文字单独提亮到 `#c9bfe0`。这是壁纸能更通透的前提。
 - **壁纸存在感**：会话壁纸可见度从约 18% 提到约 30%，侧栏从「两层同色叠加几乎不透明」变成一层 78% 的侧栏底，约 22% 的壁纸透出；侧栏只在右侧边框和选中按钮上发光，不再铺整面流光。
+- **插件管理页单独铺底**：左侧「插件」页是完整工作界面，不属于阅读氛围层——给它的根容器 `V7pFBG_page` 铺不透明深紫底 `#15111f`（加一层很轻的紫色径向与底部渐变），列表文字不再被亮壁纸干扰；聊天页与侧栏保持通透。
+- **插件市场也铺同款底色**：`dshmarket` 的外层 `nUhMVa_panelHost` 与根 `[data-dsh-market-root]` 都铺 `#15111f` 不透明底，整页（含顶部 28px 留白）以及以弹窗内嵌方式打开的市场都不再有壁纸穿透；市场字体、卡片、标签与配色仍由它自己决定。
 - **状态色也换成了聪音系**：成功薄荷青、错误玫红、警告珊瑚粉、链接青色、主按钮紫罗兰。
 
 ### 背景是你自己的：聪音头像挂件
@@ -100,7 +102,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui
 要固定到某个版本就加 tag：
 
 ```powershell
-dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.1
+dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.3
 ```
 
 包里的 `lib/client.js` 是构建好的，git 安装不需要本地编译，也不会运行任何构建脚本。
@@ -108,7 +110,7 @@ dsh plugin --profile desktop add github:Lygus-496/dsh-cyui#v3.1.1
 备选：从 Release 下载 tarball 后安装。
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.1/dsh-cyui-3.1.1.tgz
+dsh plugin --profile desktop add https://github.com/Lygus-496/dsh-cyui/releases/download/v3.1.3/dsh-cyui-3.1.3.tgz
 ```
 
 **装完重启一次。** 桌面端没有页面刷新，client 改动一律靠重启生效。
