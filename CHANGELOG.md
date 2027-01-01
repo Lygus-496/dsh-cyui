@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2.1.5 — 对话框以外保持壁纸一致
+
+- 去掉 `_frame` / `_centerCol` / `_rightbarCol` / `_bottomRow` 上的 30% 深色底，主区域不再多出一层色块，壁纸在对话框以外保持同一色调。
+- 对 0.4.0 会话链路（`an3WzG_root/body/scrollBody/composerStack/composerHero/composerSeat`、`WOwLGG_*`、`GRgSLq_root`）无条件透明。
+- 内置一次性诊断：加载 3 秒后把页面上带大面积背景的元素写入 `localStorage["cyui-diag"]` 供排查。
+
 ## 2.1.4 — 空白页黑块（真正的原因）
 
 - 修复：0.4.0 空白会话页的黑块来自 `an3WzG_composerSeat` —— 包住整块 hero（标题 + 工作区行 + 输入框）的“座位”，被 `[class*="composer"]` 的 62% 深色填充命中。2.1.3 只让内层 `composerHero` 透明，座位的填充仍在。现在 `composerSeat` 整层透明，只保留输入卡片本身的底色。
